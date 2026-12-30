@@ -1,0 +1,3 @@
+__pycache__/
+# Real emails contain personal info. Never commit them.
+my_emails/

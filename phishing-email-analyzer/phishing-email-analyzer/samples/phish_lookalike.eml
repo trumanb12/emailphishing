@@ -1,0 +1,12 @@
+From: Northbank Billing <billing@n0rthbank.example>
+To: Sam Student <sam@mail.example>
+Subject: Final notice about your invoice
+Date: Tue, 01 Dec 2026 09:15:00 -0500
+Authentication-Results: mx.mail.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Your invoice is ready.</p>
+<p><a href="https://n0rthbank.example/invoice">View invoice</a></p>
+</body></html>

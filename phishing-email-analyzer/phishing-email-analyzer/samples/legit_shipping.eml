@@ -1,0 +1,12 @@
+From: Shopwell <orders@shopwell.example>
+To: Sam Student <sam@mail.example>
+Subject: Your order has shipped
+Date: Tue, 01 Dec 2026 09:15:00 -0500
+Authentication-Results: mx.mail.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Hi Sam, your order is on the way.</p>
+<p>Track it here: <a href="https://www.shopwell.example/track">shopwell.example/track</a></p>
+</body></html>

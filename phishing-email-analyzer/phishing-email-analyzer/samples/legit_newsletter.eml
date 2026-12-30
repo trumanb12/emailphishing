@@ -1,0 +1,13 @@
+From: Northbank News <news@northbank.example>
+Reply-To: help@supportdesk.example
+To: Sam Student <sam@mail.example>
+Subject: Your December newsletter
+Date: Tue, 01 Dec 2026 09:15:00 -0500
+Authentication-Results: mx.mail.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<html><body>
+<p>Five tips for building a budget.</p>
+<p><a href="https://newsletters.example/dec">Read it in your browser</a></p>
+</body></html>
