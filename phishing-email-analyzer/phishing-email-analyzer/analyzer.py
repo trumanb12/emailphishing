@@ -100,8 +100,9 @@ def check_auth(msg):
     """
     findings = []
     header = str(msg.get("Authentication-Results", "")).lower()
-    # TODO: for each of "spf", "dkim" and "dmarc", see if the header
-    #       contains that name followed by "=fail"
+    for name in ["spf", "dkim", "dmarc"]:
+        if name + "=fail" in header:
+            findings.append((20, name.upper() + " failed"))
     return findings
 
 
@@ -111,7 +112,10 @@ def check_reply_to(msg):
     Add (15, reason) if there is a Reply-To and its domain is different.
     """
     findings = []
-    # TODO: use get_domain() on msg["From"] and msg["Reply-To"]
+    sender = get_domain(msg["From"])
+    reply = get_domain(msg["Reply-To"])
+    if reply and reply != sender:
+        findings.append((15, f"Replies go to {reply}, not {sender}"))
     return findings
 
 
@@ -122,7 +126,11 @@ def check_links(msg):
     isn't a web address, like "Click here".
     """
     findings = []
-    # TODO: loop over get_links(msg) and compare get_url_domain() of each half
+    for text, url in get_links(msg):
+        shown = get_url_domain(text)
+        actual = get_url_domain(url)
+        if shown and shown != actual:
+            findings.append((25, f"Link shows {shown} but opens {actual}"))
     return findings
 
 
@@ -134,7 +142,10 @@ def check_lookalike(msg):
     untrusted domain into a trusted one.
     """
     findings = []
-    # TODO
+    sender = get_domain(msg["From"])
+    fixed = sender.replace("0", "o").replace("1", "l")
+    if sender not in TRUSTED_DOMAINS and fixed in TRUSTED_DOMAINS:
+        findings.append((40, f"{sender} looks like {fixed}"))
     return findings
 
 
@@ -144,7 +155,10 @@ def check_urgency(msg):
     Add (5, reason) for each URGENT_PHRASES match in the subject or body.
     """
     findings = []
-    # TODO: lowercase the text first
+    text = (str(msg["Subject"]) + " " + get_body(msg)).lower()
+    for phrase in URGENT_PHRASES:
+        if phrase in text:
+            findings.append((5, f"Urgent language: '{phrase}'"))
     return findings
 
 
