@@ -33,10 +33,3 @@ python -m unittest
 - It reads the `Authentication-Results` header but does not verify SPF, DKIM or DMARC itself. An attacker can fake that header, so it should only be trusted when your own mail server added it.
 - It does not open links or scan attachments.
 
-## What I learned
-
-_To do: write this in your own words as you go._
-
-## Credits
-
-Claude (AI) wrote the starter code: the parsing helpers, scoring, sample emails and tests. All emails and companies in `samples/` are made up.
