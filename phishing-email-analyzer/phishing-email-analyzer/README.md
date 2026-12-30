@@ -2,15 +2,15 @@
 
 A Python command-line tool that reads an email file (`.eml`), looks for common phishing signs, and gives a risk score with the reason for every point. It uses only the standard library.
 
-**Status:** in progress
+**Status:** Complete
 
 ## Checks
 
-- [ ] SPF, DKIM and DMARC failures
-- [ ] Reply-To domain that differs from the sender
-- [ ] Links that show one site but open another
-- [ ] Lookalike sender domains (`n0rthbank` vs `northbank`)
-- [ ] Urgent or threatening language
+- [X] SPF, DKIM and DMARC failures
+- [X] Reply-To domain that differs from the sender
+- [X] Links that show one site but open another
+- [X] Lookalike sender domains (`n0rthbank` vs `northbank`)
+- [X] Urgent or threatening language
 
 ## Run it
 
